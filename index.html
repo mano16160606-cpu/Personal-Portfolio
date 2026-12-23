@@ -353,17 +353,14 @@ html{scroll-padding-top:92px}
 .eg{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px;margin-top:28px}
 .ec{display:flex;flex-direction:column;padding:0;text-align:left;color:var(--tx);border:1px solid var(--line);border-radius:28px;overflow:hidden;background:var(--gl);cursor:pointer;transition:scale .6s cubic-bezier(.16,1,.3,1),translate .6s cubic-bezier(.16,1,.3,1),box-shadow .6s,border-color .5s}
 .ec.feat{grid-row:span 2}.em{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:0}.ec.feat .em{aspect-ratio:auto;flex:1;min-height:340px}
-.em{background:#d8d7d2}
-.em>img.em-bg{position:absolute;inset:-12px;width:calc(100% + 24px);height:calc(100% + 24px);object-fit:cover;object-position:center 25%;filter:blur(18px) brightness(.72);opacity:.52;scale:1.04;z-index:0}
-.em>img.em-main,.em>.slot{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain;object-position:center center;background:transparent;border-radius:0;transition:scale .9s cubic-bezier(.16,1,.3,1)}
-.ec:hover .em>img.em-main{scale:1.025}
+.em>img,.em>.slot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;border-radius:0;transition:scale .9s cubic-bezier(.16,1,.3,1)}.ec:hover .em>*{scale:1.05}
 .eb{padding:18px 20px 20px;display:grid;gap:4px}.eb .en{font:700 1.25rem/1.2 var(--d);letter-spacing:-.02em}.eb div:not(.en){color:var(--mute);font-size:.95rem}.hint{opacity:.55;font-style:italic}
 @media(hover:hover){.ec:hover,.ci:hover{scale:1.02;translate:0 -6px;border-color:color-mix(in srgb,var(--gold) 60%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 30%,transparent),0 0 36px color-mix(in srgb,var(--gold) 32%,transparent),0 30px 60px -24px #000b}}
 @media(max-width:860px){.cg{grid-template-columns:repeat(2,1fr)}.eg{grid-template-columns:1fr}.ec.feat{grid-row:auto}.ec.feat .em{aspect-ratio:4/5;flex:none;min-height:0}}
 @media(max-width:600px){.tl{padding-left:30px}.tl .job:before{left:-30px}.ci.t{aspect-ratio:1/1.6}}
 @media(prefers-reduced-motion:reduce){.tl{--p:1}.tl .job:before{background:var(--gold)}}
 dialog{border:1px solid var(--line);border-radius:28px;background:var(--bg);color:var(--tx);padding:0;width:min(940px,92vw);max-height:88vh;overflow:auto;margin:auto}dialog::backdrop{background:#000b}
-.bg{display:grid;grid-template-columns:1.2fr 1fr}.bm{display:grid;gap:8px;padding:12px;align-content:start}.bm>*{width:100%;aspect-ratio:4/3;object-fit:contain;object-position:center;background:rgba(0,0,0,.035);border-radius:18px}
+.bg{display:grid;grid-template-columns:1.2fr 1fr}.bm{display:grid;gap:8px;padding:12px;align-content:start}.bm>*{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px}
 .bi{padding:32px;display:grid;gap:14px;align-content:start}.bi h3{font-size:1.8rem}.bi .br b{display:block;color:var(--gold);font:600 .85rem var(--b)}.bi p{color:var(--mute)}
 .bx{position:sticky;top:10px;float:right;margin:10px 10px 0 0;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--tx);cursor:pointer}
 @media(max-width:700px){.bg{grid-template-columns:1fr}.bi{padding:22px}}
@@ -718,9 +715,7 @@ function gallery(host,fh,items,build){
 }
 const cp=['w','t','','','','w'];
 gallery($('#eg'),$('#ef'),S.journey||[],(d,i)=>{const b=el('button','ec'+(i===0?' feat':''));b.type='button';b.setAttribute('aria-label',(d.personName||'Journey moment '+(i+1))+' (open details)');
-  const m=el('div','em');
-  if(d.image){const bg=media(d.image,'','');bg.className='em-bg';bg.setAttribute('aria-hidden','true');m.appendChild(bg)}
-  const fg=media(d.image,d.personName,'Photo slot');fg.className='em-main';m.appendChild(fg);b.appendChild(m);
+  const m=el('div','em');m.appendChild(media(d.image,d.personName,'Photo slot'));b.appendChild(m);
   const t=el('div','eb'),n=el('div','en'+(d.personName?'':' hint'),d.personName||'Person’s name');t.appendChild(n);
   const l2=[d.designation,d.organisation].filter(Boolean).join(' · '),l3=[d.event,d.date,d.location].filter(Boolean).join(' · ');
   t.appendChild(el('div',l2?'':'hint',l2||'Designation · Organisation'));t.appendChild(el('div',l3?'':'hint',l3||'Event · Date · Location'));b.appendChild(t);b.onclick=()=>openBox(d,'j');return b});
